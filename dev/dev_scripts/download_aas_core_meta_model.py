@@ -5,8 +5,9 @@
 """Download the meta-model to this directory."""
 
 import argparse
+import re
 import sys
-from typing import Dict, Union, Final
+from typing import Dict, Final, Tuple, Union
 
 import requests
 
@@ -31,7 +32,18 @@ _META_MODEL_LICENSE_HEADER: Final[str] = """\
 """
 
 _LICENSE_IDENTIFIER_TAG: Final[str] = "SPDX-License-Identifier:"
+
+_LEADING_SPDX_COMMENTS_RE: Final[re.Pattern[str]] = re.compile(
+    r"\A(?:#\s*(?:SPDX-[A-Za-z-]+:.*)?\n)*(?:\n)?"
+)
 # REUSE-IgnoreEnd
+
+
+def _split_license_header(content: str) -> Tuple[str, str]:
+    """Split ``content`` into its leading SPDX comment block and the rest."""
+    match = _LEADING_SPDX_COMMENTS_RE.match(content)
+    assert match is not None, "The pattern always matches, at least an empty string."
+    return content[: match.end()], content[match.end() :]
 
 
 def _latest_commit_sha_for_path(
@@ -104,9 +116,13 @@ def main() -> int:
         / "meta_model.py"
     )
 
-    license_header = (
-        "" if _LICENSE_IDENTIFIER_TAG in content else _META_MODEL_LICENSE_HEADER
-    )
+    if _LICENSE_IDENTIFIER_TAG in content:
+        # NOTE (mristin):
+        # The upstream file carries its own license header, so we put the banner
+        # after it to keep the header at the very top of the file.
+        license_header, content = _split_license_header(content)
+    else:
+        license_header = _META_MODEL_LICENSE_HEADER
 
     out_path.write_text(
         f"{license_header}{banner}{content.rstrip()}\n\n{banner}",

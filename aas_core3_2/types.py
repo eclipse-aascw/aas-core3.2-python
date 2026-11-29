@@ -7239,7 +7239,7 @@ class ServiceSpecificationProfileEnum(enum.Enum):
     )
 
     #: Indicates that the server implemented all features of the Submodel Service
-    #: Specification Value Profile in version 3.2.
+    #: Specification Read Profile in version 3.2.
     SUBMODEL_SERVICE_SPECIFICATION_SSP_002_V3_2 = (
         "https://admin-shell.io/aas/API/3/2/SubmodelServiceSpecification/SSP-002"
     )
@@ -7257,7 +7257,7 @@ class ServiceSpecificationProfileEnum(enum.Enum):
     )
 
     #: Indicates that the server implemented all features of the Submodel Service
-    #: Specification Read Profile in version 3.2.
+    #: Specification Value Profile in version 3.2.
     SUBMODEL_SERVICE_SPECIFICATION_SSP_003_V3_2 = (
         "https://admin-shell.io/aas/API/3/2/SubmodelServiceSpecification/SSP-003"
     )
@@ -7287,7 +7287,7 @@ class ServiceSpecificationProfileEnum(enum.Enum):
     )
 
     #: Indicates that the server implemented all details of the AASX File Server
-    #: Service Specification Read Profile in version 3.2.
+    #: Service Specification Async Profile in version 3.2.
     AASX_FILE_SERVER_SERVICE_SPECIFICATION_SSP_002_V3_2 = (
         "https://admin-shell.io/aas/API/3/2/AasxFileServerServiceSpecification/SSP-002"
     )
@@ -7399,7 +7399,7 @@ class ServiceSpecificationProfileEnum(enum.Enum):
     )
 
     #: Indicates that the server implemented all details of the Discovery Service
-    #: Specification Read Profile in version 3.1.
+    #: Specification Read Profile in version 3.2.
     DISCOVERY_SERVICE_SPECIFICATION_SSP_002_V3_2 = (
         "https://admin-shell.io/aas/API/3/2/DiscoveryServiceSpecification/SSP-002"
     )
@@ -7413,7 +7413,7 @@ class ServiceSpecificationProfileEnum(enum.Enum):
     AAS_REPOSITORY_SERVICE_SPECIFICATION_SSP_001_V3_1 = "https://admin-shell.io/aas/API/3/1/AssetAdministrationShellRepositoryServiceSpecification/SSP-001"
 
     #: Indicates that the server implemented all details of the Asset Administration
-    #: Shell Repository Service Specification Read Profile in version 3.2.
+    #: Shell Repository Service Specification Full Profile in version 3.2.
     AAS_REPOSITORY_SERVICE_SPECIFICATION_SSP_001_V3_2 = "https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-001"
 
     #: Indicates that the server implemented all details of the Asset Administration
@@ -7443,6 +7443,10 @@ class ServiceSpecificationProfileEnum(enum.Enum):
     #: Indicates that the server implemented all details of the Asset Administration
     #: Shell Repository Service Specification Identifiable Profile in version 3.2.
     AAS_REPOSITORY_SERVICE_SPECIFICATION_SSP_005_V3_2 = "https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-005"
+
+    #: Indicates that the server implemented all details of the Asset Administration
+    #: Shell Repository Service Specification History Profile in version 3.2.
+    AAS_REPOSITORY_SERVICE_SPECIFICATION_SSP_006_V3_2 = "https://admin-shell.io/aas/API/3/2/AssetAdministrationShellRepositoryServiceSpecification/SSP-006"
 
     #: Indicates that the server implemented all details of the Submodel Service
     #: Repository Specification Full Profile in version 3.0.
@@ -7504,6 +7508,10 @@ class ServiceSpecificationProfileEnum(enum.Enum):
     #: Repository Specification Signature Profile in version 3.2.
     SUBMODEL_REPOSITORY_SERVICE_SPECIFICATION_SSP_006_V3_2 = "https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-006"
 
+    #: Indicates that the server implemented all details of the Submodel Service
+    #: Repository Specification History Profile in version 3.2.
+    SUBMODEL_REPOSITORY_SERVICE_SPECIFICATION_SSP_007_V3_2 = "https://admin-shell.io/aas/API/3/2/SubmodelRepositoryServiceSpecification/SSP-007"
+
     #: Indicates that the server implemented all details of the Concept Description
     #: Repository Service Specification Profile in version 3.0.
     CONCEPT_DESCRIPTION_REPOSITORY_SERVICE_SPECIFICATION_SSP_001_V3_0 = "https://admin-shell.io/aas/API/3/0/ConceptDescriptionRepositoryServiceSpecification/SSP-001"
@@ -7511,6 +7519,10 @@ class ServiceSpecificationProfileEnum(enum.Enum):
     #: Indicates that the server implemented all details of the Concept Description
     #: Repository Service Specification Profile in version 3.1.
     CONCEPT_DESCRIPTION_REPOSITORY_SERVICE_SPECIFICATION_SSP_001_V3_1 = "https://admin-shell.io/aas/API/3/1/ConceptDescriptionRepositoryServiceSpecification/SSP-001"
+
+    #: Indicates that the server implemented all details of the Concept Description
+    #: Repository Service Specification Full Profile in version 3.2.
+    CONCEPT_DESCRIPTION_REPOSITORY_SERVICE_SPECIFICATION_SSP_001_V3_2 = "https://admin-shell.io/aas/API/3/2/ConceptDescriptionRepositoryServiceSpecification/SSP-001"
 
     #: Indicates that the server implemented all details of the Concept Description
     #: Repository Service Specification Query Profile in version 3.2.
@@ -16610,6 +16622,9 @@ class Query(Class):
     condition: "LogicalExpression"
 
     #: Filters to reduce the returned data
+    #:
+    #: The list can be empty, as the grammar allows ``$filters`` to be followed by
+    #: zero filters. Elements without a filter remain unfiltered.
     filters: Optional[List["QueryFilter"]]
 
     def over_filters_or_empty(self) -> Iterator["QueryFilter"]:

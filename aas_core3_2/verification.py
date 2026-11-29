@@ -9073,7 +9073,9 @@ class _Transformer(our_types.AbstractTransformer[Iterator[Error]]):
                 yield error
 
         if that.specific_asset_ids is not None:
-            for error in _verify_list_of__json_object(that.specific_asset_ids):
+            for error in _verify_list_of__json_object_by__label_type(
+                that.specific_asset_ids
+            ):
                 error.path._prepend(PropertySegment(that, "specific_asset_ids"))
                 yield error
 
@@ -9270,7 +9272,7 @@ class _Transformer(our_types.AbstractTransformer[Iterator[Error]]):
             yield error
 
         if that.result is not None:
-            for error in _verify_list_of__json_object(that.result):
+            for error in _verify_list_of__json_object_by__id_short_type(that.result):
                 error.path._prepend(PropertySegment(that, "result"))
                 yield error
 
@@ -9322,7 +9324,7 @@ class _Transformer(our_types.AbstractTransformer[Iterator[Error]]):
             yield error
 
         if that.result is not None:
-            for error in _verify_list_of__json_object(that.result):
+            for error in _verify_list_of__json_object_by__id_short_type(that.result):
                 error.path._prepend(PropertySegment(that, "result"))
                 yield error
 
@@ -9669,6 +9671,12 @@ def verify(that: our_types.Class) -> Iterator[Error]:
     yield from _TRANSFORMER.transform(that)
 
 
+def _verify_int(that: int) -> Iterator[Error]:
+    """Verify that :paramref:`that` lies in the safe integer range."""
+    if not our_common.is_safe_integer(that):
+        yield Error(our_common.unsafe_integer_message(that))
+
+
 def _verify_list_of__class(that: Sequence[our_types.Class]) -> Iterator[Error]:
     """Verify the items of :paramref:`that` recursively."""
     for i, item in enumerate(that):
@@ -9693,7 +9701,7 @@ def _verify_list_of__identifier(that: Sequence[str]) -> Iterator[Error]:
             yield error
 
 
-def _verify_list_of__json_object(
+def _verify_list_of__json_object_by__label_type(
     that: Sequence[our_types.JsonObject],
 ) -> Iterator[Error]:
     """Verify the items of :paramref:`that` recursively."""
@@ -9719,6 +9727,26 @@ def _verify_list_of__path_item(that: Sequence[str]) -> Iterator[Error]:
         for error in verify_path_item(item):
             error.path._prepend(IndexSegment(that, i))
             yield error
+
+
+def _verify_list_of__json_object_by__id_short_type(
+    that: Sequence[our_types.JsonObject],
+) -> Iterator[Error]:
+    """Verify the items of :paramref:`that` recursively."""
+    for i, item in enumerate(that):
+        for error in our_json_value_verification.verify_json_object(item):
+            error.path._prepend(IndexSegment(that, i))
+            yield error
+
+        for key in item:
+            # NOTE (mristin):
+            # The key segment names the member whose key is erroneous. The path
+            # thus leads to the member, and the cause says what is wrong with
+            # the key which names it.
+            for error in verify_id_short_type(key):
+                error.path._prepend(KeySegment(item, key))
+                error.path._prepend(IndexSegment(that, i))
+                yield error
 
 
 def _verify_tuple2_of__class__class(
@@ -10060,6 +10088,8 @@ def verify_identifier_uom(that: str) -> Iterator[Error]:
 
 def verify_non_negative_integer(that: int) -> Iterator[Error]:
     """Verify the constraints of :paramref:`that`."""
+    yield from _verify_int(that)
+
     if not (that >= 0):
         yield Error("The value must be a non-negative integer.")
 
