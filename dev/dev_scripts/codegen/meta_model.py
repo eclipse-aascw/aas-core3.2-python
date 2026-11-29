@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: MIT
 
-# Downloaded from: https://raw.githubusercontent.com/eclipse-aascw/aas-core-meta/543f3c05b88e61a4ec3ad90ec244055b5f9b65f0/aas_core_meta/v3_2.py
+# Downloaded from: https://raw.githubusercontent.com/eclipse-aascw/aas-core-meta/feab6a1c7047e4b05f636c1fa16dfe5d3469b661/aas_core_meta/v3_2.py
 """
 --- WORK IN PROGRESS ---
 Provide an implementation of the Asset Administration Shell (AAS) V3.2.
@@ -7548,7 +7548,7 @@ class Service_specification_profile_enum(Enum):
     )
     """
     Indicates that the server implemented all features of the Submodel Service
-    Specification Value Profile in version 3.2.
+    Specification Read Profile in version 3.2.
     """
 
     Submodel_service_specification_SSP_003_V3_0 = (
@@ -7572,7 +7572,7 @@ class Service_specification_profile_enum(Enum):
     )
     """
     Indicates that the server implemented all features of the Submodel Service
-    Specification Read Profile in version 3.2.
+    Specification Value Profile in version 3.2.
     """
 
     AASX_file_server_service_specification_SSP_001_V3_0 = (
@@ -7617,7 +7617,7 @@ class Service_specification_profile_enum(Enum):
     )
     """
     Indicates that the server implemented all details of the AASX File Server
-    Service Specification Read Profile in version 3.2.
+    Service Specification Async Profile in version 3.2.
     """
 
     AAS_registry_service_specification_SSP_001_V3_0 = (
@@ -7847,7 +7847,7 @@ class Service_specification_profile_enum(Enum):
     )
     """
     Indicates that the server implemented all details of the Discovery Service
-    Specification Read Profile in version 3.1.
+    Specification Read Profile in version 3.2.
     """
 
     AAS_repository_service_specification_SSP_001_V3_0 = (
@@ -7874,7 +7874,7 @@ class Service_specification_profile_enum(Enum):
     )
     """
     Indicates that the server implemented all details of the Asset Administration
-    Shell Repository Service Specification Read Profile in version 3.2.
+    Shell Repository Service Specification Full Profile in version 3.2.
     """
 
     AAS_repository_service_specification_SSP_002_V3_0 = (
@@ -7938,6 +7938,15 @@ class Service_specification_profile_enum(Enum):
     """
     Indicates that the server implemented all details of the Asset Administration
     Shell Repository Service Specification Identifiable Profile in version 3.2.
+    """
+
+    AAS_repository_service_specification_SSP_006_V3_2 = (
+        "https://admin-shell.io/aas/API/3/2/"
+        "AssetAdministrationShellRepositoryServiceSpecification/SSP-006"
+    )
+    """
+    Indicates that the server implemented all details of the Asset Administration
+    Shell Repository Service Specification History Profile in version 3.2.
     """
 
     Submodel_repository_service_specification_SSP_001_V3_0 = (
@@ -8075,6 +8084,15 @@ class Service_specification_profile_enum(Enum):
     Repository Specification Signature Profile in version 3.2.
     """
 
+    Submodel_repository_service_specification_SSP_007_V3_2 = (
+        "https://admin-shell.io/aas/API/3/2/"
+        "SubmodelRepositoryServiceSpecification/SSP-007"
+    )
+    """
+    Indicates that the server implemented all details of the Submodel Service
+    Repository Specification History Profile in version 3.2.
+    """
+
     Concept_description_repository_service_specification_SSP_001_V3_0 = (
         "https://admin-shell.io/aas/API/3/0/"
         "ConceptDescriptionRepositoryServiceSpecification/SSP-001"
@@ -8091,6 +8109,15 @@ class Service_specification_profile_enum(Enum):
     """
     Indicates that the server implemented all details of the Concept Description
     Repository Service Specification Profile in version 3.1.
+    """
+
+    Concept_description_repository_service_specification_SSP_001_V3_2 = (
+        "https://admin-shell.io/aas/API/3/2/"
+        "ConceptDescriptionRepositoryServiceSpecification/SSP-001"
+    )
+    """
+    Indicates that the server implemented all details of the Concept Description
+    Repository Service Specification Full Profile in version 3.2.
     """
 
     Concept_description_repository_service_specification_SSP_002_V3_2 = (
@@ -10943,9 +10970,6 @@ class Get_submodels_value_result(DBC):
 #   decidable, and a date-time attribute is covered by
 #   :class:`Attribute_operand`.
 #
-# * We require :attr:`Query.filters` to have at least one item, if specified,
-#   in line with the other lists in the meta-model.
-#
 # * The schema limits the identifier in a ``REFERENCE`` attribute to 2048
 #   characters with a bounded repetition (``{1,2048}``) in the pattern. We
 #   use an unbounded repetition (``+``) in :func:`matches_reference_identifier`
@@ -12252,7 +12276,12 @@ class Query(DBC):
     """The condition which the returned objects need to fulfill"""
 
     filters: Annotated[Optional[List["Query_filter"]], json_name("$filters")]
-    """Filters to reduce the returned data"""
+    """
+    Filters to reduce the returned data
+
+    The list can be empty, as the grammar allows ``$filters`` to be followed by
+    zero filters. Elements without a filter remain unfiltered.
+    """
 
     def __init__(
         self,
@@ -12342,4 +12371,4 @@ Logical_expression = Union[
 
 # endregion Part 2
 
-# Downloaded from: https://raw.githubusercontent.com/eclipse-aascw/aas-core-meta/543f3c05b88e61a4ec3ad90ec244055b5f9b65f0/aas_core_meta/v3_2.py
+# Downloaded from: https://raw.githubusercontent.com/eclipse-aascw/aas-core-meta/feab6a1c7047e4b05f636c1fa16dfe5d3469b661/aas_core_meta/v3_2.py

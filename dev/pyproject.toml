@@ -29,7 +29,7 @@ dependencies = [
     "twine",
     "requests==2.32.4",
     "types-requests==2.32.4.20250913",
-    "aas-core-codegen==0.0.27rc5; python_version>='3.10'",
+    "aas-core-codegen==0.0.27rc7; python_version>='3.10'",
     "reuse==6.3.0; python_version>='3.10'"
 ]
 

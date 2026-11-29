@@ -36,6 +36,11 @@ OperationVariable
 Operation
 OperationVariable
 SubmodelElementList
+Reference
+Key
+Property
+Reference
+Key
 OperationVariable
 Capability
 OperationVariable
